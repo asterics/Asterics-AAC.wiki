@@ -5,4 +5,33 @@ The AsTeRICS Ergo Grid uses the following stack of tools and libraries for Javas
 3. **core-js** --> a library providing polyfills, see https://github.com/zloirock/core-js
 4. **webpack** --> tool for packing all javascript modules (in our case ES6 modules) to a single file (e.g. https://github.com/asterics/AsTeRICS-Ergo-Grid/blob/master/package/static/build/asterics-grid.bundle.js), see https://webpack.js.org/
 
-# ES6 vs. ES5
+# Browser compatibility, ES6 vs. ES5
+The concept for supporting ES5 while run native ES6 Javascript on modern browsers comes from this article: https://philipwalton.com/articles/deploying-es2015-code-in-production-today/
+
+## Use different Javascript code on different browsers
+Generally the AsTeRICS Ergo Grid can run in two different modes on the client:
+1. **Normal mode**: Runs on a modern browser that supports ES6
+2. **Legacy mode**: Runs on older browsers which do not support ES6 (or more detailed: do not support ES6 modules)
+
+The distinction between these modes is done by the `type=module` and `nomodule` attributes on the `<script>` tags:
+1. Scripts for **normal mode** are included like this: `<script type="module" src="build/asterics-grid.bundle.js"></script>`
+2. Scripts for **legacy mode** are included like this `<script nomodule src="build_legacy/asterics-grid.bundle.js"></script>`
+
+That means that modern browsers (supporting ES6 modules) are using the script with `type=module` and older ones the script with `nomodule`.
+
+## Bundling Javascript using webpack
+In the folder https://github.com/asterics/AsTeRICS-Ergo-Grid/tree/master/src there are the javascript source files that are using the ES6 module system for dependencies (`import` and `export` statements). They are bundled using webpack to the file `asterics-grid.bundle.js`, which has two reasons:
+1. bundling replaces the ES6 module system (`import`/`export`) with some webpack-stuff which is ES5 compatible and therefore makes the ES6 modules compatible with older browsers.
+2. Only one file has to be included and loaded within the html-file which can have advantages in performance.
+
+`webpack` itself is a npm module (see https://www.npmjs.com/package/webpack) and therefore is included in the npm configuration file `package.json` (see https://github.com/asterics/AsTeRICS-Ergo-Grid/blob/master/package.json#L16).
+The bundling of webpack can be started using the command
+```
+npm start build
+```
+This command bundles everything from the `src` folder to the folders `package/static/build` and `package/static/build_legacy` in the files `asterics-grid.bundle.js` which is included in the html file (see https://github.com/asterics/AsTeRICS-Ergo-Grid/blob/master/package/static/index.html#L46).
+
+## Transpiling ES6 to ES5 using babel.js
+The folder `build` contains the bundle `asterics-grid.bundle.js` which includes all the modules in a single file, but with unchanged syntax. So all ES6 syntax like arrow functions (e.g. `a => a*a`) will stay exaclty the same. However everything written in ES5 syntax (e.g. `function(a) {return a*a}`) also won't change and stay in this syntax.
+
+The folder `build_legacy` also contains a bundle `asterics-grid.bundle.js`, but an transpiled version where all ES6 syntax like arrow functions are replaced by the ES5 equivalent. So any `a => a*a` in this file will be changed to `function(a) {return a*a}`.
