@@ -72,3 +72,8 @@ The described solution sums up in:
 2. Older browsers which do not support ES6 modules use the transpiled `package/static/build_legacy/asterics-grid.bundle.js` file and polyfills of `core-js`. This should lead to support of nearly all browsers.
 
 See https://caniuse.com/#feat=es6-module to get an idea which browsers will run (1) and which (2).
+
+# Decide if a feature can be used
+I someone wants to use a certain feature of javascript he/she should follow this flowchart to make a decision if/how to use it:
+
+![Flowchart for deciding if its possible to use an javascript feature](https://github.com/asterics/AsTeRICS-Ergo-Grid/blob/master/docs/Javascript%20Feature%20Selection%20Decision.svg)
