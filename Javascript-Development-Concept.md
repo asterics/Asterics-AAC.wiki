@@ -5,8 +5,12 @@ The AsTeRICS Ergo Grid uses the following stack of tools and libraries for Javas
 3. **babel** --> for transpiling new (ES6) javascript to older ones (ES5), see https://babeljs.io/
 4. **core-js** --> a library providing polyfills, see https://github.com/zloirock/core-js
 
+# Decide if a feature can be used
+I someone wants to use a certain feature of javascript he/she should follow this flowchart to make a decision if/how to use it:
 
-# Browser compatibility, ES6 vs. ES5
+![Flowchart for deciding if its possible to use an javascript feature](https://github.com/asterics/AsTeRICS-Ergo-Grid/blob/master/docs/Javascript%20Feature%20Selection%20Decision.svg)
+
+# Background: Browser compatibility, ES6 vs. ES5
 The concept for supporting ES5 while run native ES6 Javascript on modern browsers comes from this article: https://philipwalton.com/articles/deploying-es2015-code-in-production-today/
 
 ## Use different Javascript code on different browsers
@@ -72,8 +76,3 @@ The described solution sums up in:
 2. Older browsers which do not support ES6 modules use the transpiled `package/static/build_legacy/asterics-grid.bundle.js` file and polyfills of `core-js`. This should lead to support of nearly all browsers.
 
 See https://caniuse.com/#feat=es6-module to get an idea which browsers will run (1) and which (2).
-
-# Decide if a feature can be used
-I someone wants to use a certain feature of javascript he/she should follow this flowchart to make a decision if/how to use it:
-
-![Flowchart for deciding if its possible to use an javascript feature](https://github.com/asterics/AsTeRICS-Ergo-Grid/blob/master/docs/Javascript%20Feature%20Selection%20Decision.svg)
