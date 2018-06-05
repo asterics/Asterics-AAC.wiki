@@ -2,7 +2,7 @@
 The AsTeRICS Ergo Grid uses the following stack of tools and libraries for Javascript development:
 1. **npm** --> node.js package manager, see https://nodejs.org and https://www.npmjs.com/
 2. **webpack** --> tool for packing all javascript modules (in our case ES6 modules) to a single file (e.g. https://github.com/asterics/AsTeRICS-Ergo-Grid/blob/master/package/static/build/asterics-grid.bundle.js), see https://webpack.js.org/
-3. **babel** --> for transpiling new (ES6) javascript to older ones (ES5), see https://babeljs.io/
+3. **babel** --> for transpiling new (ES6) javascript to older one (ES5), see https://babeljs.io/
 4. **core-js** --> a library providing polyfills, see https://github.com/zloirock/core-js
 
 # Decide if a feature can be used
@@ -13,14 +13,15 @@ If someone wants to use a certain feature of javascript he/she should follow thi
 # Background: Browser compatibility, ES6 vs. ES5
 The concept for supporting ES5 while run native ES6 Javascript on modern browsers comes from this article: https://philipwalton.com/articles/deploying-es2015-code-in-production-today/
 
-## Use different Javascript code on different browsers
+## Use different Javascript code depending on browsers capabilities
 Generally the AsTeRICS Ergo Grid can run in two different modes on the client:
 1. **Normal mode**: Runs on a modern browser that supports ES6
 2. **Legacy mode**: Runs on older browsers which do not support ES6 (or more detailed: do not support ES6 modules)
 
 The distinction between these modes is done by the `type=module` and `nomodule` attributes on the `<script>` tags:
 1. Scripts for **normal mode** are included like this: `<script type="module" src="build/asterics-grid.bundle.js"></script>`
-2. Scripts for **legacy mode** are included like this `<script nomodule src="build_legacy/asterics-grid.bundle.js"></script>`
+2. Scripts for **legacy mode** are included like this: `<script nomodule src="build_legacy/asterics-grid.bundle.js"></script>`
+3. For scripts that should be used in **both, normal and legacy mode**, a normal script tag without additional attributes is used like this: `<script src="polyfill/web-animations.min.js"></script>`
 
 That means that modern browsers (supporting ES6 modules) are using the script with `type=module` and older ones the script with `nomodule`.
 
@@ -41,7 +42,7 @@ The folder `build` contains the bundle `asterics-grid.bundle.js` which includes 
 
 The folder `build_legacy` also contains a bundle `asterics-grid.bundle.js`, but an transpiled version where all ES6 syntax like arrow functions are replaced by the ES5 equivalent. So any function like `a => a*a` in this file will be changed to `function(a) {return a*a}`.
 
-Transpiling for the bundle in `build_legacy` is done using babel. The webpack plugin `babel-loader` is used, like can be seen in the webpack.config.js, https://github.com/asterics/AsTeRICS-Ergo-Grid/blob/master/webpack.config.js#L53:
+Transpiling for the bundle in `build_legacy` is done using babel. The webpack plugin `babel-loader` is used, which can be seen in the webpack.config.js, https://github.com/asterics/AsTeRICS-Ergo-Grid/blob/master/webpack.config.js#L53:
 ```
 options: {
 	presets: [
@@ -68,7 +69,7 @@ Babel also could provide polyfills for missing functionalities in older browsers
 <script nomodule src="polyfill/core_js_shim.min.js"></script>
 ```
 
-Using the `nomodule` attribute means that this file is only loaded if the browser does not support ES6 modules. See https://github.com/zloirock/core-js#features for documentation of the polyfills provided by `core-js`.
+Using the `nomodule` attribute means that this file is only loaded if the browser does not support ES6 modules (and therefore in lecacy mode). See https://github.com/zloirock/core-js#features for documentation of the polyfills provided by `core-js`.
 
 ## Conculsion
 The described solution sums up in:
