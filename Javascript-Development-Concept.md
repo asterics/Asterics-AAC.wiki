@@ -1,9 +1,10 @@
 # Overview
 The AsTeRICS Ergo Grid uses the following stack of tools and libraries for Javascript development:
 1. **npm** --> node.js package manager, see https://nodejs.org and https://www.npmjs.com/
-2. **babel** --> for transpiling new (ES6) javascript to older ones (ES5), see https://babeljs.io/
-3. **core-js** --> a library providing polyfills, see https://github.com/zloirock/core-js
-4. **webpack** --> tool for packing all javascript modules (in our case ES6 modules) to a single file (e.g. https://github.com/asterics/AsTeRICS-Ergo-Grid/blob/master/package/static/build/asterics-grid.bundle.js), see https://webpack.js.org/
+2. **webpack** --> tool for packing all javascript modules (in our case ES6 modules) to a single file (e.g. https://github.com/asterics/AsTeRICS-Ergo-Grid/blob/master/package/static/build/asterics-grid.bundle.js), see https://webpack.js.org/
+3. **babel** --> for transpiling new (ES6) javascript to older ones (ES5), see https://babeljs.io/
+4. **core-js** --> a library providing polyfills, see https://github.com/zloirock/core-js
+
 
 # Browser compatibility, ES6 vs. ES5
 The concept for supporting ES5 while run native ES6 Javascript on modern browsers comes from this article: https://philipwalton.com/articles/deploying-es2015-code-in-production-today/
@@ -34,4 +35,25 @@ This command bundles everything from the `src` folder to the folders `package/st
 ## Transpiling ES6 to ES5 using babel.js
 The folder `build` contains the bundle `asterics-grid.bundle.js` which includes all the modules in a single file, but with unchanged syntax. So all ES6 syntax like arrow functions (e.g. `a => a*a`) will stay exaclty the same. However everything written in ES5 syntax (e.g. `function(a) {return a*a}`) also won't change and stay in this syntax.
 
-The folder `build_legacy` also contains a bundle `asterics-grid.bundle.js`, but an transpiled version where all ES6 syntax like arrow functions are replaced by the ES5 equivalent. So any `a => a*a` in this file will be changed to `function(a) {return a*a}`.
+The folder `build_legacy` also contains a bundle `asterics-grid.bundle.js`, but an transpiled version where all ES6 syntax like arrow functions are replaced by the ES5 equivalent. So any function like `a => a*a` in this file will be changed to `function(a) {return a*a}`.
+
+Transpiling for the bundle in `build_legacy` is done using babel. The webpack plugin `babel-loader` is used, like can be seen in the webpack.config.js, https://github.com/asterics/AsTeRICS-Ergo-Grid/blob/master/webpack.config.js#L53:
+```
+options: {
+	presets: [
+		['env', {
+			modules: false,
+			useBuiltIns: true,
+			targets: {
+				browsers: [
+					'> 1%',
+					'last 2 versions',
+					'Firefox ESR'
+				],
+			},
+		}],
+	],
+}
+```
+
+The configuration in the `browsers` field contains queries to select browsers to transpile the javascript for. See https://github.com/browserslist/browserslist#full-list for valid queries. So in our case the configuration means that babel transpiles the code to be compatible with all browsers that have more than 1% usage, are within the last 2 versions or are a Firefox ESR version. At some day in the future, if these browsers all support ES6 this means, that babel will not transpile ES6 to ES5 anymore but will keep the ES6 syntax.
