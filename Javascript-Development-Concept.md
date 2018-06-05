@@ -57,3 +57,18 @@ options: {
 ```
 
 The configuration in the `browsers` field contains queries to select browsers to transpile the javascript for. See https://github.com/browserslist/browserslist#full-list for valid queries. So in our case the configuration means that babel transpiles the code to be compatible with all browsers that have more than 1% usage, are within the last 2 versions or are a Firefox ESR version. At some day in the future, if these browsers all support ES6 this means, that babel will not transpile ES6 to ES5 anymore but will keep the ES6 syntax.
+
+## Using core-js for Polyfills
+Babel also could provide polyfills for missing functionalities in older browsers like e.g. `Promise`. However we decided to not use babel for this issue, because we don't want to load Polyfills on modern browsers and this is currently not possible using babel. Therefore `core-js` is used, a set of Polyfills, that is also used by babel in the background. `core-js` is included with this line, see https://github.com/asterics/AsTeRICS-Ergo-Grid/blob/master/package/static/index.html#L13:
+```
+<script nomodule src="polyfill/core_js_shim.min.js"></script>
+```
+
+Using the `nomodule` attribute means that this file is only loaded if the browser does not support ES6 modules. See https://github.com/zloirock/core-js#features for documentation of the polyfills provided by `core-js`.
+
+## Conculsion
+The described solution sums up in:
+1. New browsers which support ES6 modules use the `package/static/build/asterics-grid.bundle.js` file and therefore run all code written in `src` (also ES6 code) native.
+2. Older browsers which do not support ES6 modules use the transpiled `package/static/build_legacy/asterics-grid.bundle.js` file and polyfills of `core-js`. This should lead to support of nearly all browsers.
+
+See https://caniuse.com/#feat=es6-module to get an idea which browsers will run (1) and which (2).
