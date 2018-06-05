@@ -6,7 +6,7 @@ The AsTeRICS Ergo Grid uses the following stack of tools and libraries for Javas
 4. **core-js** --> a library providing polyfills, see https://github.com/zloirock/core-js
 
 # Decide if a feature can be used
-I someone wants to use a certain feature of javascript he/she should follow this flowchart to make a decision if/how to use it:
+If someone wants to use a certain feature of javascript he/she should follow this flowchart to make a decision if/how to use it:
 
 ![Flowchart for deciding if its possible to use an javascript feature](https://github.com/asterics/AsTeRICS-Ergo-Grid/blob/master/docs/Javascript%20Feature%20Selection%20Decision.svg)
 
