@@ -1,1 +1,1 @@
-Welcome to the AsTeRICS-Ergo-Grid wiki!
+Welcome to the AsTeRICS Grid wiki!
